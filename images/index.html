@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J1BKKGDNJW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-J1BKKGDNJW');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The hapii Lab at Cal Poly Pomona researches human-centered, adaptive, and personalized information interaction.">
+  <title>the hapii Lab | Cal Poly Pomona</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <style>
+    @font-face {
+      font-family: "Pecita";
+      src: url("css/pecita.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    :root {
+      --teal: #00838a;
+      --teal-dark: #005030;
+      --teal-soft: #edf7f6;
+      --cpp-green: #005030;
+      --avocado: #a4d65e;
+      --lime: var(--avocado);
+      --yellow: #ffb81c;
+      --burgundy: #b52b4c;
+      --ink: #263436;
+      --muted: #5e6f72;
+      --line: #d9e5e5;
+      --white: #ffffff;
+      --surface: #f7fafa;
+      --shadow: 0 14px 35px rgba(25, 68, 71, 0.10);
+      --radius: 20px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: "Assistant", "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: var(--teal-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--teal); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .skip-link {
+      position: fixed; left: 1rem; top: -5rem; z-index: 1000;
+      padding: .7rem 1rem; border-radius: 10px; background: var(--ink); color: white;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: var(--max); margin: 0 auto; min-height: 74px;
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 1rem;
+      line-height: 1; text-decoration: none; white-space: nowrap;
+      padding: .25rem 0;
+    }
+    .cpp-link,
+    .hapii-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .cpp-link {
+      height: 54px;
+      flex: 0 0 auto;
+      transition: none;
+    }
+    .cpp-link:hover,
+    .cpp-link:focus-visible { opacity: .82; }
+    .cpp-logo {
+      display: block;
+      width: auto;
+      height: 54px;
+      object-fit: contain;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 44px;
+      flex: 0 0 auto;
+      background: linear-gradient(180deg, transparent, rgba(0,80,48,.42), transparent);
+    }
+    .hapii-link {
+      color: inherit;
+      transform: translateY(3px);
+    }
+    .hapii-header-wordmark {
+      display: inline-block;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      line-height: .9;
+      transition: color .18s ease;
+    }
+    .hapii-link:hover .hapii-header-wordmark,
+    .hapii-link:focus-visible .hapii-header-wordmark { color: var(--teal-dark); }
+    .hapii-wordmark {
+      font-family: "Pecita", cursive;
+      font-weight: 400;
+      letter-spacing: -.03em;
+      color: var(--teal);
+    }
+    .hapii-wordmark.is-animated {
+      background: linear-gradient(68.7deg,  rgba(29,173,235,1) 11%, rgba(137,149,250,1) 22%, rgba(229,109,212,1) 33%, rgba(255,68,128,1) 44%, rgba(255, 184, 28,1) 55%, rgba(255,68,128,1) 66%, rgba(229,109,212,1) 77%, rgba(137,149,250,1) 88%, rgba(29,173,235,1) 99%);
+      background-size: 260% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: hapiiFlow 28s linear infinite;
+    }
+    @keyframes hapiiFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 260% 50%; }
+    }
+    .nav-links { display: flex; align-items: center; gap: .2rem; }
+    .nav-links a {
+      color: var(--ink); text-decoration: none; font-size: .96rem; font-weight: 700;
+      padding: .7rem .8rem; border-radius: 999px;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { background: var(--teal-soft); color: var(--teal-dark); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: var(--white); color: var(--ink);
+      width: 44px; height: 44px; border-radius: 12px; font-size: 1.3rem; cursor: pointer;
+    }
+
+    .hero {
+      min-height: 66vh; display: grid; place-items: center;
+      padding: 86px 24px 76px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(164,214,94,.17), transparent 24%),
+        radial-gradient(circle at 18% 82%, rgba(255,184,28,.09), transparent 22%),
+        linear-gradient(180deg, #ffffff 0%, var(--teal-soft) 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner { max-width: 900px; text-align: center; }
+    .logo-text { display: flex; flex-direction: column; align-items: center; }
+    .hero-logo {
+      display: block; margin: 0 0 1rem;
+      font-size: clamp(7rem, 20vw, 13rem);
+      line-height: 1.05;
+    }
+    .kicker {
+      margin: 0 0 1rem; color: var(--teal-dark); font-size: .82rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .16em;
+    }
+    .hero h1 {
+      margin: 0 auto; max-width: 760px; font-size: clamp(1.8rem, 4.1vw, 3.15rem); line-height: 1.12;
+      letter-spacing: -.025em; font-weight: 400; text-transform: lowercase;
+    }
+    .hero h1 span { color: inherit; }
+    .hero .lead {
+      margin: 1.5rem auto 0; max-width: 740px; color: var(--muted);
+      font-size: clamp(1.08rem, 2.2vw, 1.35rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+      padding: .75rem 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 800;
+      border: 1px solid var(--teal);
+    }
+    .button.primary { background: var(--teal); color: white; }
+    .button.primary:hover { background: var(--teal-dark); color: white; }
+    .button.secondary { background: white; color: var(--teal-dark); }
+
+    .section { padding: 88px 24px; }
+    .section.alt { background: linear-gradient(180deg, #f7fafa 0%, #f1f7f2 100%); }
+    #about { border-top: 5px solid var(--teal); }
+    #projects { border-top: 5px solid var(--avocado); }
+    #people { border-top: 5px solid var(--cpp-green); }
+    #lab { border-top: 5px solid var(--yellow); }
+    #contact { border-top: 5px solid var(--burgundy); }
+    .section-inner { max-width: var(--max); margin: 0 auto; }
+    .section-heading { max-width: 760px; margin-bottom: 2.4rem; }
+    .eyebrow {
+      display: block; color: var(--teal-dark); font-size: .78rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .14em; margin-bottom: .55rem;
+    }
+    h2 { margin: 0 0 .85rem; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; letter-spacing: -.03em; }
+    h2 .hapii-wordmark { display: inline-block; font-size: 1.08em; line-height: .9; vertical-align: -.02em; }
+    h3 { margin: 0 0 .65rem; font-size: 1.35rem; line-height: 1.25; }
+    h4 { margin: 0; font-size: 1rem; line-height: 1.25; background:white;}
+    .section-heading p { margin: 0; color: var(--muted); font-size: 1.07rem; }
+
+    .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 2rem 0 2.6rem; }
+    .focus-item {
+      border: 1px solid var(--line); border-radius: 16px; background: white;
+      padding: 1.15rem; display: flex; align-items: center; gap: .8rem;
+      font-weight: 800;
+    }
+    .focus-item:nth-child(1) .focus-dot { background: var(--teal); box-shadow: 0 0 0 5px rgba(0,131,138,.14); }
+    .focus-item:nth-child(2) .focus-dot { background: var(--avocado); box-shadow: 0 0 0 5px rgba(164,214,94,.18); }
+    .focus-item:nth-child(3) .focus-dot { background: var(--yellow); box-shadow: 0 0 0 5px rgba(255,184,28,.17); }
+    .focus-dot { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; }
+
+    .current-projects-heading { margin: 0 0 0.9rem; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); }
+    .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .research-grid + .research-grid { margin-top: 2.5rem; }
+    .research-card {
+      border: 1px solid var(--line); border-radius: var(--radius); background: white; padding: 1.6rem;
+      box-shadow: 0 8px 24px rgba(25,68,71,.06);
+    }
+    .research-card p { margin: 0; color: var(--muted); }
+    .research-card a {font-weight: 700;}
+    .publication-links { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .publication-links strong { display: block; margin-bottom: .35rem; color: var(--ink); font-size: .9rem; }
+    .publication-links a, .publication-links .publication-in-press { display: block; font-size: .9rem; font-weight: 700; }
+    .publication-links a + a, .publication-links a + .publication-in-press, .publication-links .publication-in-press + a { margin-top: .3rem; }
+    .publication-links .publication-in-press { color: var(--muted); }
+    details.publications {
+      margin-top: 2.5rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 22px;
+      background: white;
+    }
+    details.publications > summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; gap: .35rem;
+      font-size: 1.5rem; line-height: 1.2; font-weight: 700; color: var(--ink); justify-content: flex-start;
+    }
+    details.publications > summary::-webkit-details-marker { display: none; }
+    details.publications > summary::after { content: "+"; margin-left: 0; color: var(--teal); font-size: 1.35rem; font-weight: 600; }
+    details.publications[open] > summary::after { content: "-"; }
+    details.project-group {
+      margin-top: 2.5rem; padding: 1.35rem;
+      border: 1px solid var(--line); border-radius: 22px;
+      background: white;
+    }
+    details.project-group > summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; gap: .35rem;
+      font-size: 1.5rem; line-height: 1.2; font-weight: 700; color: var(--ink);
+      justify-content: flex-start;
+    }
+    details.project-group > summary::-webkit-details-marker { display: none; }
+    details.project-group > summary::after {
+      content: "+"; margin-left: 0; color: var(--teal); font-size: 1.35rem; font-weight: 600;
+    }
+    details.project-group[open] > summary::after { content: "-"; }
+    details.project-group .research-grid { margin-top: 1.4rem; }
+    .full-publications { margin-top: 1.4rem; }
+    .full-publications h4 { margin: 1.4rem 0 .7rem; color: var(--teal-dark); font-size: 1rem; }
+    .full-publications h4:first-child { margin-top: 0; }
+    .full-publications ul { margin: 0; padding-left: 1.25rem; }
+    .full-publications li { margin: 0 0 .75rem; color: var(--muted); }
+    .full-publications li:last-child { margin-bottom: 0; }
+    .full-publications a { font-weight: 700; }
+
+    .faculty-card {
+      display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: center;
+      padding: 1.5rem; background: white; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .faculty-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+    .faculty-copy h3 { font-size: 1.6rem; }
+    .faculty-copy p { color: var(--muted); margin-bottom: 0; }
+    .faculty-copy a { font-weight: 700; }
+
+    .people-group { margin-top: 2rem; }
+    .people-group + .people-group { margin-top: 2.4rem; }
+    .people-group-title { margin: 0 0 1.1rem; font-size: 1.5rem; }
+    .faculty-group, .students-group { padding: 1.35rem; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.55); }
+    .people-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    .person-card {
+      overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 16px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .person-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(25,68,71,.10); }
+    .person-card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--teal-soft); }
+    .person-copy { padding: .85rem .9rem 1rem; }
+    .person-copy p { margin: .25rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.35; }
+
+    details.alumni {
+      margin-top: 2.4rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 22px;
+      background: rgba(255,255,255,.55); box-shadow: none;
+    }
+    details.alumni > summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; gap: .65rem;
+      margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
+      font-size: 1.5rem; line-height: 1.2; font-weight: 700; color: var(--ink);
+      justify-content: flex-start;
+  gap: .35rem;
+}
+    details.alumni > summary span { font-size: .9rem; font-weight: 500; color: var(--muted); }
+    details.alumni > summary::-webkit-details-marker { display: none; }
+    details.alumni > summary::after { content: "+"; margin-left: 0; color: var(--teal); font-size: 1.35rem; font-weight: 600; }
+    details.alumni[open] > summary::after { content: "-"; }
+    details.alumni[open] > summary { margin-bottom: 1.1rem; }
+    .alumni-grid { margin-top: 0; padding: 0; }
+
+    .equipment-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem; align-items: center; }
+    .lab-carousel-wrap { display: flex; flex-direction: column; gap: .75rem; }
+    .lab-carousel { position: relative; width: 100%; height: 380px; overflow: hidden; border-radius: var(--radius); background: white; border: 1px solid var(--line); }
+    .lab-carousel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 1.2rem; opacity: 0; transition: opacity .6s ease; }
+    .lab-carousel img.is-active { opacity: 1; }
+    .lab-carousel-controls { display: flex; justify-content: center; gap: .5rem; }
+    .lab-carousel-dot { width: 11px; height: 11px; padding: 0; border: 1px solid var(--teal); border-radius: 50%; background: transparent; cursor: pointer; }
+    .lab-carousel-dot.is-active { background: var(--teal); }
+    .lab-carousel-dot:hover, .lab-carousel-dot:focus-visible { background: var(--avocado); }
+    .equipment-grid p { color: var(--muted); font-size: 1.08rem; }
+
+    .contact-panel {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem; align-items: stretch;
+      background: var(--teal); color: white; border-radius: 24px; overflow: hidden;
+    }
+    .contact-panel img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; }
+    .contact-copy { padding: 2.2rem; display: flex; flex-direction: column; justify-content: center; }
+    .contact-copy .eyebrow { color: var(--avocado); }
+    .contact-copy h2 { color: white; }
+    .contact-copy h2 .hapii-wordmark { color: var(--avocado); }
+    .contact-copy p { color: rgba(255,255,255,.88); }
+    address { font-style: normal; margin-top: 1.2rem; display: grid; gap: .7rem; }
+    address a { color: white; }
+
+    footer { border-top: 1px solid var(--line); padding: 2rem 24px; text-align: center; color: var(--muted); }
+    footer .brand-inline {
+      display: inline-block;
+      font-family: "Pecita", cursive;
+      font-size: 1.35em;
+      line-height: .8;
+      letter-spacing: -.03em;
+      color: var(--cpp-green);
+      vertical-align: -.08em;
+    }
+
+    :focus-visible { outline: 3px solid rgba(0,131,138,.28); outline-offset: 3px; }
+
+
+    @media (max-width: 900px) {
+      .people-grid { grid-template-columns: repeat(3, 1fr); }
+      .faculty-card, .equipment-grid, .contact-panel { grid-template-columns: 1fr; }
+      .faculty-card img { max-width: 260px; }
+      .contact-panel img { max-height: 360px; }
+    }
+    @media (max-width: 720px) {
+      .nav-wrap { min-height: 66px; padding: 0 18px; gap: 1rem; }
+      .cpp-link { height: 44px; }
+      .cpp-logo { height: 44px; }
+      .brand-divider { height: 36px; }
+      .hapii-header-wordmark { font-size: 1.8rem; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .nav-links {
+        display: none; position: absolute; left: 12px; right: 12px; top: 72px;
+        padding: .65rem; background: white; border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); flex-direction: column; align-items: stretch;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { border-radius: 10px; }
+      .hero {
+        min-height: auto;
+        padding: 64px 20px 58px;
+      }
+      .hero-inner { max-width: 520px; }
+      .hero-logo {
+        margin-bottom: 1.15rem;
+        font-size: clamp(5.4rem, 27vw, 8rem);
+        line-height: .92;
+      }
+      .kicker {
+        max-width: 24rem;
+        margin: 0 auto;
+        font-size: clamp(.78rem, 3.4vw, .92rem);
+        line-height: 1.55;
+        letter-spacing: .09em;
+        text-wrap: balance;
+      }
+      .section { padding: 68px 20px; }
+      .focus-grid, .research-grid { grid-template-columns: 1fr; }
+      .people-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 460px) {
+      .brand { gap: .75rem; }
+      .cpp-link { height: 36px; }
+      .cpp-logo { height: 36px; }
+      .brand-divider { height: 30px; }
+      .hapii-header-wordmark { font-size: 1.65rem; }
+      .hero { padding: 54px 18px 50px; }
+      .hero-logo { font-size: clamp(4.8rem, 29vw, 6.6rem); }
+      .kicker {
+        max-width: 19rem;
+        font-size: .76rem;
+        line-height: 1.6;
+        letter-spacing: .075em;
+      }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hapii-wordmark.is-animated { animation: none; background-position: 50% 50%; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Primary navigation">
+      <div class="brand">
+        <a class="cpp-link" href="https://www.cpp.edu/" aria-label="Cal Poly Pomona home">
+          <img class="cpp-logo" src="logo.png" alt="Cal Poly Pomona">
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a class="hapii-link" href="#top" aria-label="hapii Lab home">
+          <span class="hapii-wordmark hapii-header-wordmark">hapii</span>
+        </a>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">about</a>
+        <a href="#projects">projects</a>
+        <a href="#people">people</a>
+        <a href="#lab">lab</a>
+        <a href="#contact">contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-inner logo-text">
+        <div class="hero-logo hapii-wordmark is-animated" aria-hidden="true">hapii</div>
+
+        <p class="kicker">human-centered, adaptive, and personalized information interaction</p>
+        <p class="kicker">Cal Poly Pomona · Computer Science</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2>about <span class="hapii-wordmark">hapii</span></h2>
+          
+          <p>The human-centered, adaptive, and personalized information interaction lab at Cal Poly Pomona aims to make users happier, by researching novel computing solutions that understand and support each individual person. Our expertise ranges across several areas, including:</p>
+        </div>
+
+        <div class="focus-grid" aria-label="Research areas">
+          <div class="focus-item"><span class="focus-dot" aria-hidden="true"></span>Human-Centered AI</div>
+          <div class="focus-item"><span class="focus-dot" aria-hidden="true"></span>Multilingual Computing</div>
+          <div class="focus-item"><span class="focus-dot" aria-hidden="true"></span>Data Visualization</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section alt" id="projects">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2><span class="hapii-wordmark">hapii</span> projects</h2>
+        </div>
+        <div class="research-grid">
+          <article class="research-card">
+            <h3 class="eyebrow">Multilingual STEM</h3>
+            <p>Multilingual learners can encounter barriers in STEM when academic language, rather than conceptual understanding, restricts their access to learning and full participation. This research investigates human-centered multilingual technologies that integrate adaptive interfaces, multimodal resources, and AI-driven personalization to help students navigate complex concepts and learning materials across languages, while offering valuable tools and guidance to teachers, tutors, and families throughout the learning process.</p>
+            <div class="publication-links">
+              <strong>Sample publications</strong>
+              <a href="https://inria.hal.science/hal-05629465/document" target="_blank" rel="noopener">Math-Language Minigames</a>
+              <a href="https://dl.acm.org/doi/pdf/10.1145/3773077.3812145" target="_blank" rel="noopener">Homework Support for Bilingual Students</a>
+            </div>
+          </article>
+          
+          <article class="research-card">
+            <h3 class="eyebrow">Student Success Dashboards</h3>
+            <p>In collaboration with the Student Success Strategic Initiatives team at the CSU Office of the Chancellor, the hapii lab develops dashboards that help faculty, staff, and administrators understand student progress, identify meaningful trends, and surface equity gaps. This research explores AI-driven visualization and interaction techniques that make dashboards more adaptive and explainable, helping users discover patterns and turn complex data into informed student-support decisions.</p>
+            <div class="publication-links">
+              <strong>Related Links</strong>
+              <a href="https://www.calstate.edu/data-center/student-success-strategic-initiatives/Pages/default.aspx" target="_blank" rel="nooperner">Student Success Strategic Initiatives</a>
+            </div>
+          </article>
+
+          <article class="research-card">
+            <h3 class="eyebrow">AI-Enhanced Language Assessment</h3>
+            <p>This research investigates how eye tracking can complement traditional language assessments by capturing how test takers process language in real time. By combining gaze behavior, test performance, and measures of academic attainment, the project will develop machine-learning models to better understand language proficiency and predict academic success. The goal is to provide scalable cognitive evidence that strengthens assessment validity while protecting test-taker privacy.</p>
+          </article>
+        </div>
+        <details class="project-group">
+          <summary>Past projects</summary>
+          <div class="research-grid">
+            <article class="research-card">
+              <h3 class="eyebrow">Personalized Multilingual Information Access</h3>
+              <p>This research investigated how multilingual users search for, select, and consume information across languages. It examined multilingual information seeking across desktop and mobile interfaces, including whether eye-gaze behavior can be used to infer a search user’s language proficiency, as well as methods for overcoming language silos in recommender systems. The work seeks to design adaptive information access systems that better support multilingual users’ language preferences, needs, and search behaviors.</p>
+              <div class="publication-links">
+                <strong>Sample publications</strong>
+                <a href="https://asistdl.onlinelibrary.wiley.com/doi/full/10.1002/asi.24443" target="_blank" rel="noopener">How Do Multilingual Users Search?</a>
+                <a href="https://www.tandfonline.com/doi/full/10.1080/10447318.2019.1662636" target="_blank" rel="noopener">Multilingual News</a>
+              </div>
+            </article>
+            <article class="research-card">
+              <h3 class="eyebrow">Adaptive Information Visualization</h3>
+              <p>This research explored how information visualizations can adapt to individual differences in users’ characteristics, abilities, and preferences. It investigated interactive visualization aids and used eye-tracking data with computational modeling to infer human factors that influence how users process visual information during complex visual analysis tasks. The findings support adaptive, personalized visualization systems that provide appropriate assistance based on each user’s characteristics and behavior.</p>
+              <div class="publication-links">
+                <strong>Sample publications</strong>
+                <a href="https://www.frontiersin.org/articles/10.3389/frai.2019.00022/full" target="_blank" rel="noopener">Towards Adaptive Information Visualization</a>
+                <a href="https://link.springer.com/chapter/10.1007/978-3-031-55109-3_7" target="_blank" rel="noopener">Computational Methods to Infer Human Factors</a>
+              </div>
+            </article>
+            <article class="research-card">
+              <h3 class="eyebrow">Misleading Visualizations and Human-AI Synergy</h3>
+              <p>This research investigated why people are susceptible to misleading data visualizations and how AI can reduce misinterpretation. It examined how visualization literacy, user characteristics, visualization design, and device context affect comprehension, while comparing human performance and AI performance to determine when personalized assistance is most valuable. The work advances context-aware support that helps users recognize manipulation and interpret visual evidence accurately and confidently.</p>
+              <div class="publication-links">
+                <strong>Sample publication</strong>
+                <span class="publication-in-press">Humans and AI against Misleading Information Visualizations (in press)</span>
+              </div>
+            </article>
+          </div>
+        </details>
+        <details class="publications">
+          <summary>Full publication list</summary>
+          <div class="full-publications">
+            <h4>Book chapter</h4>
+            <ul>
+              <li>Steichen, B. <a href="https://doi.org/10.1007/978-3-031-55109-3_7" target="_blank" rel="noopener">Computational Methods to Infer Human Factors for Adaptation and Personalization Using Eye Tracking</a>. <em>A Human-Centered Perspective of Intelligent Personalized Environments and Systems</em>, Human-Computer Interaction Series, Springer, 2024.</li>
+            </ul>
+
+            <h4>Journal, conference, and workshop articles</h4>
+            <ul>
+              <li>Steichen, B., Isaacs, M., To, S., Tran, K., and Varela, D. Humans and AI against Misinformation-Understanding the Role of User Characteristics on Susceptibility to Misleading Visualizations &amp; the Potential of AI Assistance. SYNERGY 2026, co-located with AVI 2026, <em>in press</em>, 2026.</li>
+              <li>Steichen, B., Mahadevappa, S., Gershman, M., Geronimo, M., Kermad, A., Stoehr, K., and Figueira, S. <a href="https://inria.hal.science/hal-05629465/document" target="_blank" rel="noopener">Math-Language Minigames-Helping Bilingual Children Learn Mathematics by Closing the Language Gap</a>. International Workshop on Designing Advanced Interfaces for Learning and Teaching, co-located with AVI 2026, 2026.</li>
+              <li>Mahadevappa, S., Dasari, W. W., Nagalapatti, G., Steichen, B., and Figueira, S. <a href="https://dl.acm.org/doi/pdf/10.1145/3773077.3812145" target="_blank" rel="noopener">MathTarea: Mathematics Homework Support for Bilingual Students</a>. IDC ’26, pp. 1179-1185, 2026.</li>
+              <li>Steichen, B., Ling, C., and Figueira, S. <a href="https://www.tandfonline.com/doi/abs/10.1080/10447318.2023.2238978" target="_blank" rel="noopener">Multilingual News Search-A Comparative User Study of Desktop and Mobile Interfaces</a>. <em>International Journal of Human-Computer Interaction</em>, 40(19), pp. 5648-5663, 2024.</li>
+              <li>Steichen, B., Kosasih, W., and Becerra, C. <a href="https://dl.acm.org/doi/abs/10.1145/3498366.3505771" target="_blank" rel="noopener">Inferring Search User Language Proficiency from Eye Gaze Data</a>. CHIIR 2022, pp. 211-220, 2022.</li>
+              <li>Fu, B., and Steichen, B. <a href="https://dl.acm.org/doi/fullHtml/10.1145/3531073.3531081" target="_blank" rel="noopener">Impending Success or Failure? An Investigation of Gaze-Based User Predictions During Interaction with Ontology Visualizations</a>. AVI 2022, Article 7, pp. 1-9, 2022.</li>
+              <li>Fu, B., and Steichen, B. <a href="https://www.inderscienceonline.com/doi/abs/10.1504/IJIIDS.2022.120143" target="_blank" rel="noopener">Supporting User-Centered Ontology Visualization: Predictive Analytics Using Eye Gaze to Enhance Human-Ontology Interaction</a>. <em>International Journal of Intelligent Information and Database Systems</em>, 15(1), 2022.</li>
+              <li>Steichen, B., and Lowe, R. <a href="https://asistdl.onlinelibrary.wiley.com/doi/full/10.1002/asi.24443" target="_blank" rel="noopener">How Do Multilingual Users Search? An Investigation of Query and Result List Language Choices</a>. <em>Journal of the Association for Information Science and Technology</em>, 72(6), pp. 759-776, 2021.</li>
+              <li>Steichen, B., and Fu, B. <a href="https://www.frontiersin.org/articles/10.3389/fcomp.2020.562290/full" target="_blank" rel="noopener">Cognitive Style and Information Visualization-Modeling Users Through Eye Gaze Data</a>. <em>Frontiers in Computer Science</em>, 2, 49, 2020.</li>
+              <li>Steichen, B., Castillo, C., and Scroggins, K. <a href="https://dl.acm.org/doi/abs/10.1145/3340631.3394877" target="_blank" rel="noopener">Personalized Multilingual Search-Predicting Search Result List Language Preferences</a>. UMAP 2020, pp. 343-347, 2020.</li>
+              <li>Steichen, B., Fu, B., and Nguyen, T. <a href="https://dl.acm.org/doi/abs/10.1145/3340631.3394881" target="_blank" rel="noopener">Inferring Cognitive Style from Eye Gaze Behavior During Information Visualization Usage</a>. UMAP 2020, pp. 348-352, 2020.</li>
+              <li>Fu, B., Steichen, B., and McBride, A. <a href="https://dl.acm.org/doi/10.1145/3405962.3405966" target="_blank" rel="noopener">Tumbling to Succeed: A Predictive Analysis of User Success in Interactive Ontology Visualization</a>. WIMS ’20, 2020.</li>
+              <li>Ling, C., Steichen, B., and Figueira, S. <a href="https://www.tandfonline.com/doi/full/10.1080/10447318.2019.1662636" target="_blank" rel="noopener">Multilingual News-An Investigation of Consumption, Querying, and Search Result Selection Behaviors</a>. <em>International Journal of Human-Computer Interaction</em>, 36(6), 2019.</li>
+              <li>Steichen, B., and Fu, B. <a href="https://www.frontiersin.org/articles/10.3389/frai.2019.00022/full" target="_blank" rel="noopener">Towards Adaptive Information Visualization-A Study of Information Visualization Aids and the Role of User Cognitive Style</a>. <em>Frontiers in Artificial Intelligence</em>, 2, 22, 2019.</li>
+              <li>Fu, B., Steichen, B., and Zhang, W. <a href="https://dx.doi.org/10.1142/S1793351X1940018X" target="_blank" rel="noopener">Towards Adaptive Ontology Visualization-Predicting User Success from Behavioral Data</a>. <em>International Journal of Semantic Computing</em>, 13(4), 2019.</li>
+              <li>Fu, B., and Steichen, B. <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8665670" target="_blank" rel="noopener">Using Behavior Data to Predict User Success in Ontology Class Mapping-An Application of Machine Learning in Interaction Analysis</a>. ICSC 2019, pp. 216-223, <em>Best Paper nominee</em>, 2019.</li>
+              <li>Ling, C., Steichen, B., and Choulos, A. <a href="https://dl.acm.org/citation.cfm?id=3176383" target="_blank" rel="noopener">A Comparative User Study of Interactive Multilingual Search Interfaces</a>. CHIIR ’18, pp. 211-220, 2018.</li>
+            </ul>
+
+            <h4>Conference posters</h4>
+            <ul>
+              <li>Gadon, A., Steichen, B., and Leon, J. Bridging the Online Language Gap with Polyvox. Southern California Conferences for Undergraduate Research, 2019.</li>
+              <li>Castillo, C., Scroggins, K., and Steichen, B. Supporting Multilingual Users Through Personalized Multilingual Search. Southern California Conferences for Undergraduate Research, 2019.</li>
+              <li>Daroy, P., and Steichen, B. Personalized Information Visualization Through the Use of Adaptive Overlays. Southern California Conferences for Undergraduate Research, 2019.</li>
+              <li>Castillo, C., Chen, K., and Steichen, B. Towards Multilingual Search-Gathering Multilingual Query Logs Using Crowdsourcing. Southern California Conferences for Undergraduate Research, 2018.</li>
+              <li>Pierre-Louis, D., Arima, J., and Steichen, B. Cookies for Breakfast, Lunch, and Dinner: Designing a GDPR-Compliant Accountability Tool for Web Services and Web Apps. Southern California Conferences for Undergraduate Research, 2018.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="people">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2><span class="hapii-wordmark">hapii</span> people</h2>
+          <p>Meet the faculty, students, and alumni who shape hapii through their research, collaboration, and contributions to the lab.</p>
+        </div>
+
+        <div class="people-group faculty-group">
+          <h3 class="people-group-title">Faculty</h3>
+          <div class="faculty-card">
+          <img src="images/Steichen.jpg" alt="Dr. Ben Steichen" loading="lazy" decoding="async">
+          <div class="faculty-copy">
+            <h3>Dr. Ben Steichen</h3>
+            <p><a href="https://www.cpp.edu/faculty/bsteichen/">Dr. Ben Steichen</a> is an Associate Professor in the Computer Science Department at California State Polytechnic University, Pomona (<a href="http://www.cpp.edu">CPP</a>). He received his PhD from Trinity College Dublin (<a href="https://www.tcd.ie">TCD</a>), Ireland, an M.Sc. degree in Computer Science from TCD, and a First Class Honours B.Sc. degree in Computing Sciences from the University of East Anglia (<a href="https://www.uea.ac.uk">UEA</a>), UK.</p>
+          </div>
+          </div>
+        </div>
+
+        <div class="people-group students-group">
+          <h3 class="people-group-title">Current students</h3>
+        <div class="people-grid">
+    <article class="person-card">
+      <img src="images/Kenneth.jpg" alt="Kenneth Ang" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Kenneth Ang</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+    <article class="person-card">
+      <img src="images/Khine.jpg" alt="Khine Zar Hein" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Khine Zar Hein</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+    <article class="person-card">
+      <img src="images/Lucia.jpg" alt="Lucia Iniguez" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Lucia Iniguez</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+    <article class="person-card">
+      <img src="images/Anthony.jpg" alt="Anthony Penaloza" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Anthony Penaloza</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+    <article class="person-card">
+      <img src="images/Ayla.jpg" alt="Ayla Santos" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Ayla Santos</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card">
+      <img src="images/Jack.jpg" alt="Jack Schoebel" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Jack Schoebel</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card">
+      <img src="images/Khoi.jpg" alt="Khoi Tran" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Khoi Tran</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card">
+      <img src="images/Trang.jpg" alt="Trang Tran" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Trang Tran</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card">
+      <img src="images/Yong.jpg" alt="Yong Thu La Wong" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Yong Thu La Wong</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+        </div>
+        </div>
+
+          <details class="alumni">
+          <summary>Alumni</summary>
+          <div class="people-grid alumni-grid">
+            <article class="person-card alumni-card">
+      <img src="images/kyle.png" alt="Kyle Ah-Tye" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Kyle Ah-Tye</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/ethan.jpg" alt="Ethan Bautista" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Ethan Bautista</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/christian.jpg" alt="Christian Becerra" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Christian Becerra</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Castillo.png" alt="Carla Castillo" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Carla Castillo</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/kailie.png" alt="Kailie Chang" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Kailie Chang</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Siva.jpg" alt="Siva Charan Mallena" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Siva Charan Mallena</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/weihsuan-chen.jpg" alt="Wei Hsuan Chen" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Wei Hsuan Chen</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/caleb.jpg" alt="Caleb Chung" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Caleb Chung</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/nate.png" alt="Nate Colbert" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Nate Colbert</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/yennhi.jpg" alt="Yennhi Dang" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Yennhi Dang</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Patriz.png" alt="Patriz Daroy" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Patriz Daroy</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/isabel.png" alt="Isabel DeLaPaz" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Isabel DeLaPaz</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/huy.png" alt="Huy Doan" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Huy Doan</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/angel.jpg" alt="Angel Gadon" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Angel Gadon</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/alex.png" alt="Alex Garcia" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Alex Garcia</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/diego.png" alt="Diego Garcia" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Diego Garcia</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Miguel.jpg" alt="Miguel Geronimo" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Miguel Geronimo</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/maribel.jpg" alt="Maribel Gershman" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Maribel Gershman</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Tony.jpg" alt="Tony Gonzalez" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Tony Gonzalez</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/rachelG.png" alt="Rachel Goodrich" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Rachel Goodrich</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/daeyoung.png" alt="Daeyoung Hwang" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Daeyoung Hwang</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Maddie.jpg" alt="Maddie Isaacs" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Maddie Isaacs</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Brad.jpg" alt="Brad Kim" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Brad Kim</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/wilsen.jpeg" alt="Wilsen Kosasih" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Wilsen Kosasih</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/chi.jpg" alt="Chi Le" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Chi Le</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Arima.jpg" alt="Jinjing Lee" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Jinjing Lee</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/jesus.jpg" alt="Jesus Leon" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Jesus Leon</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/rachel.png" alt="Rachel Lewis" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Rachel Lewis</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Chenjun.png" alt="Chenjun Ling" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Chenjun Ling</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Antonio.jpg" alt="Antonio Loyola" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Antonio Loyola</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/luc.jpg" alt="Raymond Luc" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Raymond Luc</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/michelle.jpg" alt="Michelle Paino" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Michelle Paino</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Manson.jpg" alt="Manson Pham" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Manson Pham</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/danielle.png" alt="Danielle Makiling" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Danielle Makiling</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Colin.jpg" alt="Colin Mcgough" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Colin Mcgough</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Nana.png" alt="Nana Mimura" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Nana Mimura</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Rucha.jpg" alt="Rucha Nandgirikar" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Rucha Nandgirikar</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/peter.jpg" alt="Peter Nguyen" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Peter Nguyen</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/thoa.jpg" alt="Thoa Nguyen" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Thoa Nguyen</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/todd-nguyen.jpg" alt="Todd Nguyen" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Todd Nguyen</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/bryan.jpg" alt="Bryan Orellana de la Cruz" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Bryan Orellana de la Cruz</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/deep.png" alt="Deep Parekh" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Deep Parekh</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Nicholas.png" alt="Nicholas Piazza" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Nicholas Piazza</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Pierre-Louis.jpeg" alt="Dimitri Pierre-Louis" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Dimitri Pierre-Louis</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/jay.png" alt="Jay Savla" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Jay Savla</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Scroggins.png" alt="Kevin Scroggins" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Kevin Scroggins</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/william.jpg" alt="William Sosropartono" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>William Sosropartono</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Keerthi.jpg" alt="Keerthi Sreeram" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Keerthi Sreeram</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/camryn.png" alt="Camryn Sumabat" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Camryn Sumabat</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/kayla.png" alt="Kayla Tang" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Kayla Tang</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Sarah.jpg" alt="Sarah To" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Sarah To</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Eli.jpg" alt="Eli Tolentino" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Eli Tolentino</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/shannon.png" alt="Shannon Trinh" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Shannon Trinh</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/kelly.jpg" alt="Kelly Tsai" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Kelly Tsai</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Damian.jpg" alt="Damian A. Varela" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Damian A. Varela</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/Moina.jpg" alt="Moina Vernon" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Moina Vernon</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/evelyn.jpg" alt="Evelyn Vu" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Evelyn Vu</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/John.jpg" alt="John West" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>John West</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/alysia.png" alt="Alysia Wong" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Alysia Wong</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/milush.png" alt="Milush Yanev" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Milush Yanev</h4>
+        <p>Graduate Student</p>
+      </div>
+    </article>
+<article class="person-card alumni-card">
+      <img src="images/eli.png" alt="Eli Zupke" loading="lazy" decoding="async">
+      <div class="person-copy">
+        <h4>Eli Zupke</h4>
+        <p>Undergraduate Student</p>
+      </div>
+    </article>
+          </div>
+          </details>
+      </div>
+    </section>
+
+    <section class="section" id="lab">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2><span class="hapii-wordmark">hapii</span> lab</h2>
+        </div>
+        <div class="equipment-grid">
+          <div class="lab-carousel-wrap">
+            <div class="lab-carousel" aria-label="Images of the hapii Lab">
+              <img class="is-active" src="images/Eyetracker.png" alt="Eye-tracking equipment used in the hapii Lab" loading="lazy" decoding="async">
+              <img src="images/lab1.jpeg" alt="Interaction Lab" loading="lazy" decoding="async">
+              <img src="images/lab2.jpeg" alt="Interior of the hapii Lab with workstations" loading="lazy" decoding="async">
+              <img src="images/lab3.jpeg" alt="Computer workstation used for a hapii Lab study" loading="lazy" decoding="async">
+
+            </div>
+            <div class="lab-carousel-controls" aria-label="Choose a hapii Lab image">
+              <button class="lab-carousel-dot is-active" type="button" aria-label="Show image 1" aria-current="true"></button>
+              <button class="lab-carousel-dot" type="button" aria-label="Show image 2"></button>
+              <button class="lab-carousel-dot" type="button" aria-label="Show image 3"></button>
+              <button class="lab-carousel-dot" type="button" aria-label="Show image 4"></button>
+            </div>
+          </div>
+          <p>The lab is equipped with state-of-the-art tools for user experience research and data analysis, including eye-tracking systems and high-performance computing resources. These capabilities allow us to conduct in-depth studies of natural user behavior and experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="contact">
+      <div class="section-inner">
+        <div class="contact-panel">
+          <img src="images/two.jpg" alt="hapii Lab at Cal Poly Pomona" loading="lazy" decoding="async">
+          <div class="contact-copy">
+            <h2>contact <span class="hapii-wordmark">hapii</span></h2>
+            <p>If you want to learn more about the lab, or if you are interested in working with us, please reach out!</p>
+            <address>
+              <div>Department of Computer Science, Cal Poly Pomona<br>3801 West Temple Avenue, Pomona, CA 91768</div>
+              <div>Building 8, Room 21</div>
+              <div><a href="mailto:bsteichen@cpp.edu">bsteichen@cpp.edu</a></div>
+            </address>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <span class="brand-inline hapii-wordmark">hapii</span> · Cal Poly Pomona</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('nav-links');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+
+    const labSlides = document.querySelectorAll('.lab-carousel img');
+    const labDots = document.querySelectorAll('.lab-carousel-dot');
+    let labSlideIndex = 0;
+    let labTimer;
+
+    function showLabSlide(index) {
+      labSlides[labSlideIndex].classList.remove('is-active');
+      labDots[labSlideIndex].classList.remove('is-active');
+      labDots[labSlideIndex].removeAttribute('aria-current');
+      labSlideIndex = index;
+      labSlides[labSlideIndex].classList.add('is-active');
+      labDots[labSlideIndex].classList.add('is-active');
+      labDots[labSlideIndex].setAttribute('aria-current', 'true');
+    }
+
+    function restartLabTimer() {
+      clearInterval(labTimer);
+      labTimer = setInterval(() => {
+        showLabSlide((labSlideIndex + 1) % labSlides.length);
+      }, 5000);
+    }
+
+    if (labSlides.length > 1) {
+      labDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          showLabSlide(index);
+          restartLabTimer();
+        });
+      });
+      restartLabTimer();
+    }
+  </script>
+</body>
+</html>
